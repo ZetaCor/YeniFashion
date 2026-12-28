@@ -1,204 +1,86 @@
 <!doctype html>
 <html lang="es">
-  <head>
-    <meta charset="utf-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1"
-    />
-    <title>YeniFashionNic | Bolsos y carteras</title>
-    <link
-      href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Jost:wght@300;400;500&display=swap"
-      rel="stylesheet"
-    />
-    <link
-      href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"
-      rel="stylesheet"
-    />
-    <link
-      href="styles.css"
-      rel="stylesheet"
-    />
-  </head>
-  <body>
-    <div
-      id="intro"
-      aria-hidden="true"
-    >
-      <div class="sello">
-        <img
-          src="img/logo.jpeg"
-          alt=""
-        /><svg viewBox="0 0 100 100">
-          <circle
-            cx="50"
-            cy="50"
-            r="48"
-            pathLength="1"
-          />
-        </svg>
-      </div>
-      <svg
-        class="nombre"
-        viewBox="0 0 600 130"
-      >
-        <text
-          x="300"
-          y="90"
-          text-anchor="middle"
-        ></text>
-      </svg>
-    </div>
-    <div id="progreso"></div>
-    <header>
-      <a href="#catalogo">Novedades</a>
-      <a
-        class="logo"
-        href="#"
-        ><img
-          src="img/logo.jpeg"
-          alt=""
-        />YeniFashionNic</a
-      >
-      <button id="abrir">Bolsa (<span id="contador">0</span>)</button>
-    </header>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YeniFashionNic | Bolsos y carteras</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" rel="stylesheet">
+<link href="styles.css" rel="stylesheet">
+</head>
+<body>
+<div id="intro" aria-hidden="true">
+  <div class="sello"><img src="img/logo.jpeg" alt=""><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" pathLength="1"/></svg></div>
+  <svg class="nombre" viewBox="0 0 600 130"><text x="300" y="90" text-anchor="middle"></text></svg>
+</div>
+<div id="progreso"></div>
+<header>
+  <a href="#catalogo">Novedades</a>
+  <a class="logo" href="#"><img src="img/logo.jpeg" alt="">YeniFashionNic</a>
+  <div class="acciones"><button id="verFavs">♡ <span id="nFavs">0</span></button><button id="abrir">Bolsa (<span id="contador">0</span>)</button></div>
+</header>
 
-    <section class="hero">
-      <div>
-        <h1><span>Bolsos y carteras</span><span>hechos a tu gusto</span></h1>
-        <p>Elige tu favorito y pídelo por WhatsApp.</p>
-        <a
-          class="boton"
-          href="#catalogo"
-          >Ver la colección</a
-        >
-      </div>
-      <div
-        class="vitrina"
-        aria-hidden="true"
-      >
-        <img /><img /><img />
-      </div>
-    </section>
-    <div
-      class="cinta"
-      aria-hidden="true"
-    >
-      <div></div>
-    </div>
+<section class="hero">
+  <div>
+    <h1><span>Bolsos y carteras</span><span>hechos a tu gusto</span></h1>
+    <p>Elige tu favorito y pídelo por WhatsApp.</p>
+    <a class="boton" href="#catalogo">Ver la colección</a>
+  </div>
+  <div class="vitrina" aria-hidden="true"><img><img><img></div>
+</section>
+<div class="cinta" aria-hidden="true"><div></div></div>
 
-    <main id="catalogo">
-      <h2>Bolsos de mujer</h2>
-      <nav
-        id="filtros"
-        aria-label="Categorías"
-      ></nav>
-      <div class="barra">
-        <input
-          id="buscar"
-          type="search"
-          placeholder="Buscar bolso"
-          aria-label="Buscar bolso"
-        />
-        <select
-          id="orden"
-          aria-label="Ordenar"
-        >
-          <option value="">Destacados</option>
-          <option value="asc">Precio: menor a mayor</option>
-          <option value="desc">Precio: mayor a menor</option>
-        </select>
-        <div id="vista">
-          Vista <button data-v="1">1</button
-          ><button
-            data-v="2"
-            class="activo"
-          >
-            2</button
-          ><button data-v="3">3</button>
-        </div>
-      </div>
-      <section
-        id="productos"
-        class="v2"
-      ></section>
-    </main>
+<main id="catalogo">
+  <h2>Bolsos de mujer</h2>
+  <nav id="filtros" aria-label="Categorías"></nav>
+  <div class="barra">
+    <input id="buscar" type="search" placeholder="Buscar bolso" aria-label="Buscar bolso">
+    <button id="verFiltros" class="pildora">Filtrar y ordenar <span id="nFiltros"></span></button>
+    <div id="vista">Vista <button data-v="1">1</button><button data-v="2" class="activo">2</button><button data-v="3">3</button></div>
+  </div>
+  <section id="productos" class="v2"></section>
+</main>
 
-    <section
-      id="videos"
-      class="bloque rv"
-    >
-      <h2>En TikTok</h2>
-      <div></div>
-    </section>
-    <section
-      id="redes"
-      class="bloque rv"
-      hidden
-    >
-      <h2>Síguenos</h2>
-      <div></div>
-    </section>
-    <section
-      id="tienda"
-      class="bloque rv"
-      hidden
-    >
-      <h2>Visítanos</h2>
-      <p></p>
-      <iframe
-        title="Mapa de la tienda"
-        loading="lazy"
-      ></iframe
-      ><a
-        class="boton"
-        target="_blank"
-        rel="noopener"
-        >Cómo llegar</a
-      >
-    </section>
+<section id="videos" class="bloque rv"><h2>En TikTok</h2><div></div></section>
+<section id="redes" class="bloque rv" hidden><h2>Síguenos</h2><div></div></section>
+<section id="tienda" class="bloque rv" hidden><h2>Visítanos</h2><p></p><iframe title="Mapa de la tienda" loading="lazy"></iframe><a class="boton" target="_blank" rel="noopener">Cómo llegar</a></section>
 
-    <footer>
-      YeniFashionNic. Haz tu pedido y coordina el pago por WhatsApp.
-    </footer>
+<footer>YeniFashionNic. Haz tu pedido y coordina el pago por WhatsApp.</footer>
 
-    <dialog id="carrito">
-      <div class="cab">
-        <h2>Tu bolsa</h2>
-        <button id="cerrar">Cerrar</button>
-      </div>
-      <div id="items"></div>
-      <p class="total">Total <strong id="total"></strong></p>
-      <form id="pedido">
-        <label
-          >Nombre<input
-            id="nombre"
-            required
-            autocomplete="name"
-        /></label>
-        <p>Ubicación de entrega</p>
-        <button
-          type="button"
-          id="gps"
-          class="sec"
-        >
-          Usar mi ubicación actual
-        </button>
-        <div id="mapa"></div>
-        <small id="estado"
-          >También puedes tocar el mapa para marcar el punto.</small
-        >
-        <label
-          >Dirección o punto de referencia<input
-            id="ref"
-            placeholder="Edificio, calle, apartamento"
-        /></label>
-        <button class="principal">Enviar pedido por WhatsApp</button>
-      </form>
-    </dialog>
+<dialog id="panel">
+  <div class="cab"><h2>Filtrar y ordenar</h2><button data-cerrar>Cerrar</button></div>
+  <h3>Ordenar por</h3>
+  <div class="chips" data-f="orden"><button data-v="">Destacados</button><button data-v="asc">Menor precio</button><button data-v="desc">Mayor precio</button></div>
+  <h3>Precio desde</h3>
+  <div class="chips" data-f="rango"><button data-v="">Todos</button><button data-v="0-59">Hasta US$ 59</button><button data-v="60-65">US$ 60 a 65</button><button data-v="66-999">Más de US$ 65</button></div>
+  <button class="principal" data-cerrar id="resultados">Ver resultados</button>
+  <button id="limpiar" class="sec">Limpiar filtros</button>
+</dialog>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-    <script src="app.js"></script>
-    <script src="fx.js"></script>
-  </body>
+<dialog id="favoritos">
+  <div class="cab"><h2>Mis favoritos</h2><button data-cerrar>Cerrar</button></div>
+  <div id="listaFavs"></div>
+</dialog>
+
+<button id="arriba" aria-label="Volver arriba">↑</button>
+
+<dialog id="carrito">
+  <div class="cab"><h2>Tu bolsa</h2><button id="cerrar">Cerrar</button></div>
+  <div id="items"></div>
+  <p class="total">Total <strong id="total"></strong></p>
+  <form id="pedido">
+    <label>Nombre<input id="nombre" required autocomplete="name"></label>
+    <p>Ubicación de entrega</p>
+    <button type="button" id="gps" class="sec">Usar mi ubicación actual</button>
+    <div id="mapa"></div>
+    <small id="estado">También puedes tocar el mapa para marcar el punto.</small>
+    <label>Dirección o punto de referencia<input id="ref" placeholder="Edificio, calle, apartamento"></label>
+    <button class="principal">Enviar pedido por WhatsApp</button>
+  </form>
+</dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="app.js"></script>
+<script src="fx.js"></script>
+</body>
 </html>
