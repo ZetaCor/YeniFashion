@@ -37,7 +37,11 @@ let bolsa = leer("bolsa2", []).filter(i => P.some(p => p.id === i.id && p.mat[i.
 let favs = leer("favs", []), cat = "Todo", punto = null, mapa, marca;
 const elegido = {}, filtro = {orden: "", rango: ""};
 const COL = {Negro: "#1c1b1a", Beige: "#d9b98c", Rojo: "#c4362f"};
-const sel = p => elegido[p.id] ||= {m: Object.keys(p.mat)[0], c: p.colores?.[0] || ""};
+const materialFoto = p => {
+  const m = p.foto_mat.startsWith("Vinilo") ? "Vinilo premium" : /^(100% cuero$|100% cuero \/)/.test(p.foto_mat) ? "100% cuero" : "Malla PVC y cuero";
+  return p.mat[m] ? m : Object.keys(p.mat)[0];
+};
+const sel = p => elegido[p.id] ||= {m: materialFoto(p), c: p.colores?.[0] || ""};
 const precio = i => P.find(p => p.id === i.id).mat[i.m];
 const detalle = i => [i.m, i.c].filter(Boolean).join(", ");
 
@@ -51,7 +55,7 @@ function pintar() {
       <div class="marco"><img class="foto" src="${p.foto}" alt="Bolso ${p.n}" loading="lazy"></div>
       <div class="info">
         <div class="fila"><h3>${p.n}</h3><button class="fav" aria-label="Favorito" aria-pressed="${favs.includes(p.id)}">${favs.includes(p.id) ? "♥" : "♡"}</button></div>
-        <small>Código ${p.cod} · Foto: ${p.foto_mat}</small>
+        <small>Código ${p.cod}${/malla/i.test(p.foto_mat) && !p.mat["Malla PVC y cuero"] ? " · En la imagen: malla PVC y cuero (consultar precio)" : ""}</small>
         <p><b class="precio">${usd(p.mat[s.m])}</b></p>
         <div class="opciones">${Object.keys(p.mat).map(m => `<button data-k="m" data-v="${m}" class="${m === s.m ? "activo" : ""}">${m}</button>`).join("")}</div>
         <div class="colores">${p.colores.map(c => `<button data-k="c" data-v="${c}" style="--col:${COL[c]}" class="${c === s.c ? "activo" : ""}" aria-label="${c}" title="${c}"></button>`).join("")}<span class="nombreColor">${s.c}</span></div>
